@@ -31,7 +31,7 @@ namespace SendMailAPI.Services
 
             smtp.Connect(_configuration.GetSection("EmailSettings:EmailHost").Value!,587,SecureSocketOptions.StartTls);
 
-            smtp.Authenticate(_configuration.GetSection("EmailSettings:EmailUsername").Value!, _configuration.GetSection("EmailSettings:EmailPassword").Value!;
+            smtp.Authenticate(_configuration.GetSection("EmailSettings:EmailUsername").Value!, _configuration.GetSection("EmailSettings:EmailPassword").Value!);
 
             smtp.Send(email);
             smtp.Disconnect(true);

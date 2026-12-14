@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿
 using Microsoft.AspNetCore.Mvc;
 using SendMailAPI.Models.DTOs;
 using SendMailAPI.Services.Interfaces;
@@ -17,10 +17,11 @@ namespace SendMailAPI.Controllers
         }
 
         [HttpPost]
-        public void SendMail(SendMailDto sendMailDto)
+        public IActionResult SendMail(SendMailDto sendMailDto)
         {
-            send.SendMail(SendMailDto);
-            StatusCode(201, "");
+            send.SendMail(sendMailDto);
+
+            return StatusCode(201, new { message = "sikeres kuldes" });
         }
     }
 }
