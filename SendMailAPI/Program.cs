@@ -1,5 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using SendMailAPI.Models;
 using SendMailAPI.Services;
 using SendMailAPI.Services.Interfaces;
 
@@ -12,6 +14,13 @@ namespace SendMailAPI
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddScoped<ISend, Send>();
+            builder.Services.AddScoped<ISaveMail, SaveMail>();
+
+            builder.Services.AddDbContext<SendmailContext>(options =>
+                options.UseMySQL(
+                    builder.Configuration.GetConnectionString("MySQL")!
+                )
+            );
 
             // Add services to the container.
 

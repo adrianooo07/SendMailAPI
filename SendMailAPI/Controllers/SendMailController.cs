@@ -9,19 +9,32 @@ namespace SendMailAPI.Controllers
     [ApiController]
     public class SendMailController : ControllerBase
     {
-        private readonly ISend send;
+        private readonly ISend _send;
 
         public SendMailController(ISend send)
         {
-            this.send = send;
+            _send = send;
         }
 
         [HttpPost]
         public IActionResult SendMail(SendMailDto sendMailDto)
         {
-            send.SendMail(sendMailDto);
+            try
+            {
+                _send.SendMail(sendMailDto);
 
-            return StatusCode(201, new { message = "sikeres kuldes" });
+                return StatusCode(201, new
+                {
+                    message = "Sikeres email kuldes es adatbazisba mentes."
+                });
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, new
+                {
+                    message = e.Message
+                });
+            }
         }
     }
 }
